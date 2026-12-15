@@ -4,30 +4,28 @@
 #include <vector>
 
 struct Course {
-    std::string id; // CSV中的原始字符串编号
-    int teacher;    // 教师数组的下标
-    int group;      // 班级数组的下标
+    std::string course_id;
+    std::string teacher_id;
+    std::string class_id;
 };
 
 struct Teacher {
-    std::string id;
-    std::vector<bool> available_slots;  
+    std::string teacher_id;
+    std::vector<std::string> available_slots;  // 同一教师的所有可用时段
 };
 
-struct Group {
-    std::string id;
+struct Class {
+    std::string class_id;
     int students;
-    std::vector<bool> available_slots;  //动态可用时段
-    std::vector<bool> available_rooms;  //静态教室容量匹配关系
 };
 
 struct Room {
-    std::string id;
+    std::string room_id;
     int capacity;
-    std::vector<bool> available_slots;
 };
 
-struct Assignment {
-    int slot;   // 时段数组的下标
-    int room;   // 教室数组的下标
+struct Schedule {
+    std::string course_id;
+    std::string slot_id;
+    std::string room_id;
 };
