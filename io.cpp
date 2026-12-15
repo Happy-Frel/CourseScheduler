@@ -1,10 +1,10 @@
-#include "io.h"
+#include "io.hpp"
 
 #include <fstream>
 #include <sstream>
 
-static void readCourses(const std::string& folder, std::vector<Course>* courses) {
-    courses->clear();
+static void readCourses(const std::string& folder, std::vector<Course>& courses) {
+    courses.clear();
     std::ifstream file(folder + "/courses.csv");
     std::string line;
     std::getline(file, line);
@@ -17,12 +17,12 @@ static void readCourses(const std::string& folder, std::vector<Course>* courses)
         std::getline(row, course_name, ',');
         std::getline(row, course.teacher_id, ',');
         row >> course.class_id;
-        courses->push_back(course);
+        courses.push_back(course);
     }
 }
 
-static void readTeachers(const std::string& folder, std::vector<Teacher>* teachers) {
-    teachers->clear();
+static void readTeachers(const std::string& folder, std::vector<Teacher>& teachers) {
+    teachers.clear();
     std::ifstream file(folder + "/teacher_availability.csv");
     std::string line;
     std::getline(file, line);
@@ -35,7 +35,7 @@ static void readTeachers(const std::string& folder, std::vector<Teacher>* teache
         row >> slot_id;
 
         bool found = false;
-        for (Teacher& teacher : *teachers) {
+        for (Teacher& teacher : teachers) {
             if (teacher.teacher_id == teacher_id) {
                 teacher.available_slots.push_back(slot_id);
                 found = true;
@@ -43,13 +43,13 @@ static void readTeachers(const std::string& folder, std::vector<Teacher>* teache
             }
         }
         if (!found) {
-            teachers->push_back({teacher_id, {slot_id}});
+            teachers.push_back({teacher_id, {slot_id}});
         }
     }
 }
 
-static void readClasses(const std::string& folder, std::vector<Class>* classes) {
-    classes->clear();
+static void readClasses(const std::string& folder, std::vector<Class>& classes) {
+    classes.clear();
     std::ifstream file(folder + "/classes.csv");
     std::string line;
     std::getline(file, line);
@@ -59,12 +59,12 @@ static void readClasses(const std::string& folder, std::vector<Class>* classes) 
         Class cls;
         std::getline(row, cls.class_id, ',');
         row >> cls.students;
-        classes->push_back(cls);
+        classes.push_back(cls);
     }
 }
 
-static void readRooms(const std::string& folder, std::vector<Room>* rooms) {
-    rooms->clear();
+static void readRooms(const std::string& folder, std::vector<Room>& rooms) {
+    rooms.clear();
     std::ifstream file(folder + "/rooms.csv");
     std::string line;
     std::getline(file, line);
@@ -74,15 +74,15 @@ static void readRooms(const std::string& folder, std::vector<Room>* rooms) {
         Room room;
         std::getline(row, room.room_id, ',');
         row >> room.capacity;
-        rooms->push_back(room);
+        rooms.push_back(room);
     }
 }
 
 void readInput(const std::string& folder,
-               std::vector<Course>* courses,
-               std::vector<Teacher>* teachers,
-               std::vector<Class>* classes,
-               std::vector<Room>* rooms) {
+               std::vector<Course>& courses,
+               std::vector<Teacher>& teachers,
+               std::vector<Class>& classes,
+               std::vector<Room>& rooms) {
     readCourses(folder, courses);
     readTeachers(folder, teachers);
     readClasses(folder, classes);
