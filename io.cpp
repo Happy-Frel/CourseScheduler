@@ -1,5 +1,6 @@
 #include "io.hpp"
 
+#include <algorithm>
 #include <fstream>
 #include <sstream>
 
@@ -87,4 +88,21 @@ void readInput(const std::string& folder,
     readTeachers(folder, teachers);
     readClasses(folder, classes);
     readRooms(folder, rooms);
+}
+
+void writeOutput(const std::string& path, std::vector<Schedule> schedules) {
+    std::ofstream file(path);
+    if (schedules.empty()) {
+        file << "NO SOLUTION\n";
+        return;
+    }
+
+    std::sort(schedules.begin(), schedules.end(), [](const Schedule& a, const Schedule& b) {
+        return a.course_id < b.course_id;
+    });
+
+    file << "course_id,slot_id,room_id\n";
+    for (const Schedule& schedule : schedules) {
+        file << schedule.course_id << ',' << schedule.slot_id << ',' << schedule.room_id << '\n';
+    }
 }
