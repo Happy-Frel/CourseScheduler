@@ -91,7 +91,7 @@ void readInput(const std::string& folder,
 }
 
 void writeOutput(const std::string& path, std::vector<Schedule> schedules) {
-    std::ofstream file(path);
+    std::ofstream file(path + "/schedule.csv");
     if (schedules.empty()) {
         file << "NO SOLUTION\n";
         return;
