@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <limits>
 #include "model.hpp"
 
 class Scheduler {
@@ -19,7 +20,11 @@ private:
     std::vector<Slot> slots;
     std::vector<Schedule> currentSchedule;
 
-    bool findSchedules(std::size_t courseIndex);
+    double lowestPenalty = std::numeric_limits<double>::infinity();
+    std::vector<Schedule> bestSchedule;
+
+    void findSchedules(std::size_t courseIndex);
+    double calculatePenalty() const;
 
     const int classFactor = 1;
     const int teacherFactor = 1;
