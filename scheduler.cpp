@@ -6,8 +6,9 @@
 
 Scheduler::Scheduler(std::vector<Course>& courses,
                      std::vector<Teacher>& teachers,
-                     std::vector<Class>& classes)
-    : courses(courses), teachers(teachers), classes(classes) {
+                     std::vector<Class>& classes,
+                     std::vector<Room>& rooms)
+    : courses(courses), teachers(teachers), classes(classes), rooms(rooms){
     int maxSlot = 0;
     for (const Teacher& teacher : teachers) {
         for (const std::string& slotId : teacher.available_slots) {
@@ -22,7 +23,16 @@ Scheduler::Scheduler(std::vector<Course>& courses,
     for (Slot& slot : slots) {
         slot.classes.resize(classes.size(), false);
         slot.teachers.resize(teachers.size(), false);
+        slot.rooms.resize(rooms.size(), false);
     }
+}
+
+bool Scheduler::findSchedules(std::size_t courseIndex) {
+
+}
+
+std::vector<Schedule> Scheduler::buildSchedule() {
+
 }
 
 std::vector<Schedule> Scheduler::selectBestSchedule(
