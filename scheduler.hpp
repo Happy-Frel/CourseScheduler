@@ -36,7 +36,4 @@ public:
               std::vector<Room>& rooms);
 
     std::vector<Schedule> buildSchedule();
-
-    std::vector<Schedule> selectBestSchedule(
-        const std::vector<std::vector<Schedule>>& candidates);
 };
