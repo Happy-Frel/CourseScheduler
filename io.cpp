@@ -33,7 +33,9 @@ static void readTeachers(const std::string& folder, std::vector<Teacher>& teache
         std::string teacher_id;
         std::string slot_id;
         std::getline(row, teacher_id, ',');
-        row >> slot_id;
+        std::getline(row, slot_id);
+        if (!slot_id.empty() && slot_id.back() == '\r')
+            slot_id.pop_back();
 
         bool found = false;
         for (Teacher& teacher : teachers) {
@@ -79,15 +81,33 @@ static void readRooms(const std::string& folder, std::vector<Room>& rooms) {
     }
 }
 
-void readInput(const std::string& folder,
+static bool readSlots(const std::string& folder, std::vector<std::string>& slotIds) {
+    slotIds.clear();
+    std::ifstream file(folder + "/slots.csv");
+    std::string slotId;
+    if (!std::getline(file, slotId))
+        return false;
+
+    while (std::getline(file, slotId)) {
+        if (!slotId.empty() && slotId.back() == '\r')
+            slotId.pop_back();
+        if (!slotId.empty())
+            slotIds.push_back(slotId);
+    }
+    return !file.bad();
+}
+
+bool readInput(const std::string& folder,
                std::vector<Course>& courses,
                std::vector<Teacher>& teachers,
                std::vector<Class>& classes,
-               std::vector<Room>& rooms) {
+               std::vector<Room>& rooms,
+               std::vector<std::string>& slotIds) {
     readCourses(folder, courses);
     readTeachers(folder, teachers);
     readClasses(folder, classes);
     readRooms(folder, rooms);
+    return readSlots(folder, slotIds);
 }
 
 void writeOutput(const std::string& path, std::vector<Schedule> schedules) {

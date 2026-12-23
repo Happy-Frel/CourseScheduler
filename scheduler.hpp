@@ -1,6 +1,7 @@
 #pragma once
 
 #include <vector>
+#include <unordered_map>
 #include <limits>
 #include "model.hpp"
 
@@ -18,6 +19,7 @@ private:
     std::vector<Room>& rooms;
 
     std::vector<Slot> slots;
+    std::unordered_map<std::string, std::size_t> slotIndex;
     std::vector<Schedule> currentSchedule;
 
     double lowestPenalty = std::numeric_limits<double>::infinity();
@@ -33,7 +35,8 @@ public:
     Scheduler(std::vector<Course>& courses,
               std::vector<Teacher>& teachers,
               std::vector<Class>& classes,
-              std::vector<Room>& rooms);
+              std::vector<Room>& rooms,
+              const std::vector<std::string>& slotIds);
 
     std::vector<Schedule> buildSchedule();
 };

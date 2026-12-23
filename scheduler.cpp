@@ -8,19 +8,14 @@
 Scheduler::Scheduler(std::vector<Course>& courses,
                      std::vector<Teacher>& teachers,
                      std::vector<Class>& classes,
-                     std::vector<Room>& rooms)
-    : courses(courses), teachers(teachers), classes(classes), rooms(rooms){
-    int maxSlot = 0;
-    for (const Teacher& teacher : teachers) {
-        for (const std::string& slotId : teacher.available_slots) {
-            int slotNumber = std::stoi(slotId.substr(1));
-            if (slotNumber > maxSlot) {
-                maxSlot = slotNumber;
-            }
-        }
-    }
+                     std::vector<Room>& rooms,
+                     const std::vector<std::string>& slotIds)
+    : courses(courses), teachers(teachers), classes(classes), rooms(rooms) {
+    // File order defines adjacency for the consecutive-class penalty.
+    for (const std::string& id : slotIds)
+        slotIndex.emplace(id, slotIndex.size());
 
-    slots.resize(maxSlot);
+    slots.resize(slotIndex.size());
     for (Slot& slot : slots) {
         slot.classes.resize(classes.size(), false);
         slot.teachers.resize(teachers.size(), false);
@@ -45,7 +40,10 @@ void Scheduler::findSchedules(std::size_t courseIndex) {
     int classIndex = std::stoi(currentCourse.class_id.substr(1)) - 1;
 
     for (const std::string& slotID : teachers[teacherIndex].available_slots){
-        int t = std::stoi(slotID.substr(1)) - 1;
+        const auto it = slotIndex.find(slotID);
+        if (it == slotIndex.end())
+            continue;
+        const std::size_t t = it->second;
 
         if (slots[t].teachers[teacherIndex] || 
             slots[t].classes[classIndex])

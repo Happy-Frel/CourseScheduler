@@ -17,9 +17,13 @@ int main(int argc, char* argv[]) {
     std::vector<Class> classes;
     std::vector<Room> rooms;
 
-    readInput(folder, courses, teachers, classes, rooms);
+    std::vector<std::string> slotIds;
+    if (!readInput(folder, courses, teachers, classes, rooms, slotIds)) {
+        std::cerr << "Cannot read " << folder << "/slots.csv\n";
+        return 1;
+    }
 
-    Scheduler scheduler(courses, teachers, classes, rooms);
+    Scheduler scheduler(courses, teachers, classes, rooms, slotIds);
 
     std::vector<Schedule> result = scheduler.buildSchedule();
 
